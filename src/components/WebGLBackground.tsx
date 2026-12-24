@@ -56,18 +56,18 @@ function Starfield({ count, reduced }: { count: number; reduced: boolean }) {
 
 /* --------------------------- Neural constellation ---------------------- */
 
-function NeuralConstellation({ reduced }: { reduced: boolean }) {
+function NeuralConstellation({ reduced, compact }: { reduced: boolean; compact: boolean }) {
   const group = useRef<THREE.Group>(null);
 
   const { nodePositions, edgePositions } = useMemo(() => {
-    const nodeCount = 150;
+    const nodeCount = compact ? 90 : 150;
     const nodes: [number, number, number][] = [];
     for (let i = 0; i < nodeCount; i += 1) {
       nodes.push([gauss(7.5), gauss(4.2), gauss(5.5) - 2]);
     }
     const edges: number[] = [];
     const MAX_DIST = 2.55;
-    let budget = 240;
+    let budget = compact ? 140 : 240;
     for (let i = 0; i < nodeCount && budget > 0; i += 1) {
       let links = 0;
       for (let j = i + 1; j < nodeCount && links < 3 && budget > 0; j += 1) {
@@ -89,7 +89,7 @@ function NeuralConstellation({ reduced }: { reduced: boolean }) {
       np[i * 3 + 2] = n[2];
     });
     return { nodePositions: np, edgePositions: new Float32Array(edges) };
-  }, []);
+  }, [compact]);
 
   useFrame((state, delta) => {
     if (!group.current) return;
@@ -192,7 +192,7 @@ function Rig({ reduced }: { reduced: boolean }) {
 
 /* ------------------------------ The Canvas ----------------------------- */
 
-export default function WebGLBackground() {
+export default function WebGLBackground({ compact = false }: { compact?: boolean }) {
   const reduced = useMemo(
     () =>
       typeof window !== "undefined" &&
@@ -213,15 +213,15 @@ export default function WebGLBackground() {
     <Canvas
       style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
       camera={{ position: [0, 0, 14], fov: 50 }}
-      dpr={[1, 1.75]}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      dpr={compact ? [1, 1.25] : [1, 1.75]}
+      gl={{ antialias: !compact, alpha: true, powerPreference: "high-performance" }}
       frameloop={reduced ? "demand" : "always"}
       onCreated={({ invalidate }) => {
         if (reduced) invalidate();
       }}
     >
-      <Starfield count={1500} reduced={reduced} />
-      <NeuralConstellation reduced={reduced} />
+      <Starfield count={compact ? 700 : 1500} reduced={reduced} />
+      <NeuralConstellation reduced={reduced} compact={compact} />
       <CoreWire reduced={reduced} />
       <Rig reduced={reduced} />
     </Canvas>

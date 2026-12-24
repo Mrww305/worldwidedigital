@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 import DynamicVHProvider from "./components/DynamicVHProvider";
 import Nav from "./components/Nav";
@@ -18,6 +18,42 @@ import NotFoundPage from "./pages/NotFoundPage";
 
 /* three.js lives in its own lazy chunk — parsed after first paint. */
 const WebGLBackground = lazy(() => import("./components/WebGLBackground"));
+
+/* three.js r169 requires WebGL 2. Probe on a throwaway canvas and release the
+ * context immediately so we never download/parse the 800 kB chunk — and never
+ * crash the React tree — on browsers or devices where WebGL is unavailable. */
+function supportsWebGL2(): boolean {
+  if (typeof document === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2");
+    if (!gl) return false;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+type BackgroundMode = "off" | "full" | "compact";
+
+/* Safety net for failures after the probe (driver reset, GPU process crash,
+ * chunk load failure): drop the decorative layer, keep the page intact. */
+class BackgroundBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.warn("[WebGLBackground] disabled after runtime error", error);
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 function RouteView() {
   const { path } = useRouter();
@@ -48,18 +84,17 @@ export default function App({
   prerender?: boolean;
 }) {
   // Load the decorative three.js background (~824 kB) only after the visitor
-  // interacts (scroll / pointer / key / touch), with a delayed fallback for
-  // idle viewers. Never during prerender — the crawler must not pay for it.
-  const [showBackground, setShowBackground] = useState(false);
+  // interacts (scroll / pointer / key / touch), or shortly after the page has
+  // loaded for idle viewers. Phones get the same scene on a lighter quality
+  // preset — never skipped by feature detection alone. Skip only for
+  // reduced-motion, metered/2G connections and devices without WebGL 2; never
+  // during prerender (the crawler must not pay for it).
+  const [background, setBackground] = useState<BackgroundMode>("off");
 
   useEffect(() => {
-    if (prerender || showBackground) return;
+    if (prerender || background !== "off") return;
 
-    // Skip the scene entirely — not just defer it — when it would be wasted
-    // or hostile: reduced-motion users, metered/2G connections, and phones.
-    // The static vignette layer already provides the visual depth there.
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const smallScreen = window.matchMedia("(max-width: 767px)").matches;
     const connection = (
       navigator as Navigator & {
         connection?: { saveData?: boolean; effectiveType?: string };
@@ -67,9 +102,10 @@ export default function App({
     ).connection;
     const metered =
       connection?.saveData === true || /(^|-)2g$/.test(connection?.effectiveType ?? "");
-    if (reduceMotion || smallScreen || metered) return;
+    if (reduceMotion || metered || !supportsWebGL2()) return;
 
-    const enable = () => setShowBackground(true);
+    const enable = () =>
+      setBackground(window.matchMedia("(max-width: 767px)").matches ? "compact" : "full");
     const events: (keyof WindowEventMap)[] = [
       "pointerdown",
       "pointermove",
@@ -79,12 +115,17 @@ export default function App({
       "keydown",
     ];
     events.forEach((e) => window.addEventListener(e, enable, { passive: true, once: true }));
-    const fallback = window.setTimeout(enable, 7000);
+
+    // Idle viewers (no interaction yet): mount shortly after hydration. The
+    // three.js chunk is lazy and low-priority, so it never blocks first paint,
+    // while preloaded fonts keep their head start.
+    const idleTimer = window.setTimeout(enable, 1200);
+
     return () => {
       events.forEach((e) => window.removeEventListener(e, enable));
-      window.clearTimeout(fallback);
+      window.clearTimeout(idleTimer);
     };
-  }, [showBackground, prerender]);
+  }, [background, prerender]);
 
   return (
     <MotionConfig reducedMotion={prerender ? "always" : "user"}>
@@ -93,10 +134,12 @@ export default function App({
         <DynamicVHProvider>
           <div className="relative min-h-screen bg-void font-body text-ink">
             {/* z-0 : interactive WebGL deep-space field (deferred to idle) */}
-            {!prerender && showBackground && (
-              <Suspense fallback={null}>
-                <WebGLBackground />
-              </Suspense>
+            {!prerender && background !== "off" && (
+              <BackgroundBoundary>
+                <Suspense fallback={null}>
+                  <WebGLBackground compact={background === "compact"} />
+                </Suspense>
+              </BackgroundBoundary>
             )}
 
             {/* z-1 : cinematic vignette above canvas, below content */}
