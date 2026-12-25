@@ -23,7 +23,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.1, duration: 0.6 }}
-        className="flex items-center justify-between font-mono text-[10px] tracking-[0.26em] text-faint"
+        className="flex items-center justify-between font-mono text-[11px] tracking-[0.26em] text-faint"
       >
         <span>
           {IDENTITY.coords}
@@ -52,10 +52,10 @@ export default function Hero() {
 
           <h1
             aria-label="Sajid Afridi"
-            className="font-display font-bold leading-[0.86] tracking-[-0.045em] text-ink"
+            className="font-display font-bold uppercase leading-[0.86] tracking-[-0.045em] text-ink"
           >
             <SplitText
-              text="SAJID"
+              text="Sajid"
               as="span"
               trigger="mount"
               delay={0.02}
@@ -64,7 +64,7 @@ export default function Hero() {
               className="block text-[clamp(3.6rem,15vw,11.5rem)]"
             />{" "}
             <SplitText
-              text="AFRIDI"
+              text="Afridi"
               as="span"
               trigger="mount"
               delay={0.06}
@@ -103,7 +103,7 @@ export default function Hero() {
                 }}
                 className="flex items-baseline gap-3"
               >
-                <span className="font-mono text-[10px] tracking-[0.2em] text-signal/80">{r.n}</span>
+                <span className="font-mono text-[11px] tracking-[0.2em] text-signal/80">{r.n}</span>
                 {r.serif ? (
                   <span className="font-serif text-lg italic tracking-wide text-ink md:text-xl">
                     {r.label}
@@ -127,7 +127,7 @@ export default function Hero() {
         >
           {READOUTS.map((r) => (
             <div key={r.k}>
-              <dt className="font-mono text-[9px] tracking-[0.3em] text-faint">{r.k}</dt>
+              <dt className="font-mono text-[11px] tracking-[0.3em] text-faint">{r.k}</dt>
               <dd className="font-display text-sm font-medium tracking-[0.14em] text-ink">
                 {r.v}
               </dd>
@@ -147,7 +147,7 @@ export default function Hero() {
           <span className="relative block h-10 w-px overflow-hidden bg-line">
             <span className="cue-drop absolute inset-0 bg-signal" />
           </span>
-          <span className="font-mono text-[10px] tracking-[0.32em] text-faint">
+          <span className="font-mono text-[11px] tracking-[0.32em] text-faint">
             SCROLL TO DECRYPT
           </span>
         </div>
@@ -160,7 +160,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               translate="no"
-              className="notranslate border border-line px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-dim transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/70 hover:text-signal"
+              className="notranslate border border-line px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-dim transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/70 hover:text-signal"
             >
               {l.id.toUpperCase()}
               <span className="sr-only"> — {l.label}</span>
@@ -168,7 +168,7 @@ export default function Hero() {
           ))}
           <a
             href={`mailto:${IDENTITY.email}`}
-            className="ml-2 hidden font-mono text-[10px] tracking-[0.18em] text-dim transition-colors hover:text-signal sm:inline"
+            className="ml-2 hidden font-mono text-[11px] tracking-[0.18em] text-dim transition-colors hover:text-signal sm:inline"
           >
             {IDENTITY.email}
           </a>

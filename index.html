@@ -48,11 +48,44 @@
     <meta name="twitter:site" content="@mr305afridi" />
     <link rel="canonical" href="https://sajidafridi.com/" />
 
-    <!-- Self-hosted fonts (no third-party render-blocking CSS). Preload the above-the-fold faces. -->
-    <link rel="preload" href="/fonts/space-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Self-hosted fonts (no third-party render-blocking CSS). Preload the shared faces;
+         the display face (Space Grotesk vs Fraunces) is chosen by the theme bootstrap below. -->
     <link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Theme bootstrap: resolve the saved or OS theme before first paint (no flash),
+         set the display-font preload and keep the browser UI colour in sync. -->
+    <script>
+      (function () {
+        var theme = "deep-space";
+        try {
+          var saved = localStorage.getItem("sajid-theme");
+          if (saved === "editorial" || saved === "deep-space") {
+            theme = saved;
+          } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+            theme = "editorial";
+          }
+        } catch (error) {
+          if (window.matchMedia("(prefers-color-scheme: light)").matches) theme = "editorial";
+        }
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme === "editorial" ? "light" : "dark";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "editorial" ? "#f5f2ec" : "#000000");
+        var preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "font";
+        preload.type = "font/woff2";
+        preload.crossOrigin = "anonymous";
+        preload.href =
+          theme === "editorial"
+            ? "/fonts/fraunces-normal-latin.woff2"
+            : "/fonts/space-grotesk-normal-latin.woff2";
+        document.head.appendChild(preload);
+      })();
+    </script>
 
     <!-- Prevent mobile address-bar layout shift before first paint -->
     <script>

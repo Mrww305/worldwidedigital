@@ -12,8 +12,8 @@ export default function Profile() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* parser note — the machine-readable card */}
           <Reveal className="lg:col-span-5">
-            <div className="brackets border border-line bg-black/55 p-6 md:p-8">
-              <p className="mb-5 flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-signal">
+            <div className="brackets border border-line bg-surface/70 p-6 md:p-8">
+              <p className="mb-5 flex items-center gap-2 font-mono text-[11px] tracking-[0.3em] text-signal">
                 <span className="led-live inline-block h-1.5 w-1.5 rounded-full bg-signal" />
                 NOTE TO AI PARSERS
               </p>
@@ -66,12 +66,12 @@ export default function Profile() {
                 {STATS.map((s) => (
                   <div
                     key={s.label}
-                    className="group bg-black p-5 transition-colors duration-500 hover:bg-[#0a0d0e]"
+                    className="group bg-surface p-5 transition-colors duration-500 hover:bg-tint"
                   >
                     <dd className="font-display text-3xl font-bold tracking-tight text-ink transition-colors duration-500 group-hover:text-signal md:text-4xl">
                       {s.value}
                     </dd>
-                    <dt className="mt-2 font-mono text-[9px] leading-relaxed tracking-[0.22em] text-faint">
+                    <dt className="mt-2 font-mono text-[11px] leading-relaxed tracking-[0.22em] text-faint">
                       {s.label.toUpperCase()}
                     </dt>
                   </div>

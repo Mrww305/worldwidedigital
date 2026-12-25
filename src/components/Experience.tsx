@@ -43,7 +43,7 @@ export default function Experience() {
                 group to national AI policy. Every mission shipped with the same doctrine:{" "}
                 <em className="font-serif italic text-ink">build systems that outlive their builders.</em>
               </p>
-              <div className="mt-8 space-y-3 font-mono text-[10px] tracking-[0.24em] text-faint">
+              <div className="mt-8 space-y-3 font-mono text-[11px] tracking-[0.24em] text-faint">
                 <p><span className="text-signal">▸</span> 07 COMMAND ASSIGNMENTS</p>
                 <p><span className="text-signal">▸</span> 03 CURRENT FOUNDER / C-LEVEL SEATS</p>
                 <p><span className="text-signal">▸</span> 05 INTERNATIONAL MARKETS</p>
@@ -62,8 +62,8 @@ export default function Experience() {
                   aria-hidden="true"
                 />
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-mono text-[10px] tracking-[0.3em] text-signal">{role.period}</span>
-                  <span className="font-mono text-[9px] tracking-[0.26em] text-faint">{role.tag}</span>
+                  <span className="font-mono text-[11px] tracking-[0.3em] text-signal">{role.period}</span>
+                  <span className="font-mono text-[11px] tracking-[0.26em] text-faint">{role.tag}</span>
                 </div>
 
                 <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.01em] text-ink md:text-3xl">
@@ -82,7 +82,7 @@ export default function Experience() {
                   ) : (
                     <span className="font-serif text-lg italic text-ink">{role.org}</span>
                   )}
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-faint">
+                  <span className="font-mono text-[11px] tracking-[0.2em] text-faint">
                     ⌖ {role.where}
                   </span>
                 </p>

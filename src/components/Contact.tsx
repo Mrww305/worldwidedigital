@@ -69,7 +69,7 @@ export default function Contact() {
     <section id="uplink" aria-labelledby="uplink-h" className="relative z-10 scroll-mt-24 px-5 pt-24 md:px-10 md:pt-32">
       <div className="mx-auto max-w-7xl">
         <Reveal>
-          <p className="mb-4 flex items-center gap-3 font-mono text-[10px] tracking-[0.34em] text-signal">
+          <p className="mb-4 flex items-center gap-3 font-mono text-[11px] tracking-[0.34em] text-signal">
             <span className="led-live inline-block h-1.5 w-1.5 rounded-full bg-signal" />
             [ 09 ] — CHANNEL OPEN · RESPONSE WINDOW &lt; 24H
           </p>
@@ -77,17 +77,17 @@ export default function Contact() {
 
         <h2 id="uplink-h" className="font-display font-bold uppercase leading-[0.9] tracking-[-0.035em] text-ink">
           <SplitText
-            text="ESTABLISH"
+            text="Establish"
             as="span"
             className="block text-[clamp(2.6rem,9vw,7.5rem)]"
             stagger={0.05}
           />
           <SplitText
-            text="UPLINK"
+            text="Uplink"
             as="span"
             delay={0.25}
             stagger={0.06}
-            className="block text-[clamp(2.6rem,9vw,7.5rem)] text-transparent [-webkit-text-stroke:1.5px_rgba(232,232,232,0.55)]"
+            className="text-outline block text-[clamp(2.6rem,9vw,7.5rem)] text-transparent"
           />
         </h2>
 
@@ -102,7 +102,7 @@ export default function Contact() {
             </a>
             <button
               onClick={copyEmail}
-              className="border border-line px-3 py-2 font-mono text-[10px] tracking-[0.22em] text-dim transition-all duration-300 hover:border-signal/70 hover:text-signal active:scale-95"
+              className="border border-line px-3 py-2 font-mono text-[11px] tracking-[0.22em] text-dim transition-all duration-300 hover:border-signal/70 hover:text-signal active:scale-95"
             >
               {copied ? "✓ COPIED TO BUFFER" : "COPY ADDRESS"}
             </button>
@@ -117,16 +117,16 @@ export default function Contact() {
             aria-labelledby="uplink-form-h"
           >
             <div className="flex items-center justify-between gap-4 border-b border-line pb-4 md:col-span-2">
-              <h3 id="uplink-form-h" className="font-mono text-[10px] tracking-[0.3em] text-faint">
+              <h3 id="uplink-form-h" className="font-mono text-[11px] tracking-[0.3em] text-faint">
                 TRANSMIT MESSAGE
               </h3>
-              <span className="font-mono text-[9px] tracking-[0.24em] text-faint">
+              <span className="font-mono text-[11px] tracking-[0.24em] text-faint">
                 TLS · NO THIRD PARTIES
               </span>
             </div>
 
             <label className="flex flex-col gap-2">
-              <span className="font-mono text-[10px] tracking-[0.22em] text-faint">CALLSIGN</span>
+              <span className="font-mono text-[11px] tracking-[0.22em] text-faint">CALLSIGN</span>
               <input
                 name="name"
                 required
@@ -139,7 +139,7 @@ export default function Contact() {
             </label>
 
             <label className="flex flex-col gap-2">
-              <span className="font-mono text-[10px] tracking-[0.22em] text-faint">RETURN ADDRESS</span>
+              <span className="font-mono text-[11px] tracking-[0.22em] text-faint">RETURN ADDRESS</span>
               <input
                 name="email"
                 type="email"
@@ -152,7 +152,7 @@ export default function Contact() {
             </label>
 
             <label className="flex flex-col gap-2 md:col-span-2">
-              <span className="font-mono text-[10px] tracking-[0.22em] text-faint">MESSAGE</span>
+              <span className="font-mono text-[11px] tracking-[0.22em] text-faint">MESSAGE</span>
               <textarea
                 name="message"
                 required
@@ -176,7 +176,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="border border-signal/60 px-5 py-3 font-mono text-[10px] tracking-[0.24em] text-signal transition-all duration-300 hover:bg-signal hover:text-black active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                className="border border-signal/60 px-5 py-3 font-mono text-[11px] tracking-[0.24em] text-signal transition-all duration-300 hover:bg-signal hover:text-on-signal active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {status === "sending"
                   ? "TRANSMITTING…"
@@ -188,7 +188,7 @@ export default function Contact() {
               <p
                 role="status"
                 aria-live="polite"
-                className="font-mono text-[10px] tracking-[0.2em] text-faint"
+                className="font-mono text-[11px] tracking-[0.2em] text-faint"
               >
                 {status === "sent"
                   ? "MESSAGE RECEIVED — RESPONSE WITHIN 24H"
@@ -203,20 +203,20 @@ export default function Contact() {
         <div className="grid gap-14 py-14 lg:grid-cols-12">
           {/* direct channels */}
           <Reveal className="lg:col-span-4">
-            <h3 className="mb-5 font-mono text-[10px] tracking-[0.3em] text-faint">DIRECT CHANNELS</h3>
+            <h3 className="mb-5 font-mono text-[11px] tracking-[0.3em] text-faint">DIRECT CHANNELS</h3>
             <ul className="space-y-4">
               <li className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-                <span className="font-mono text-[10px] tracking-[0.22em] text-faint">PHONE</span>
+                <span className="font-mono text-[11px] tracking-[0.22em] text-faint">PHONE</span>
                 <a href={`tel:${IDENTITY.phoneHref}`} className="font-display text-base text-ink transition-colors hover:text-signal">
                   {IDENTITY.phone}
                 </a>
               </li>
               <li className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-                <span className="font-mono text-[10px] tracking-[0.22em] text-faint">DISCORD</span>
+                <span className="font-mono text-[11px] tracking-[0.22em] text-faint">DISCORD</span>
                 <span className="font-display text-base text-ink">{IDENTITY.discord}</span>
               </li>
               <li className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-                <span className="font-mono text-[10px] tracking-[0.22em] text-faint">BASE</span>
+                <span className="font-mono text-[11px] tracking-[0.22em] text-faint">BASE</span>
                 <span className="text-right font-body text-[13px] font-light text-dim">{IDENTITY.location}</span>
               </li>
             </ul>
@@ -224,7 +224,7 @@ export default function Contact() {
 
           {/* network ledger */}
           <Reveal className="lg:col-span-8" delay={0.1}>
-            <h3 className="mb-5 font-mono text-[10px] tracking-[0.3em] text-faint">NETWORK NODES</h3>
+            <h3 className="mb-5 font-mono text-[11px] tracking-[0.3em] text-faint">NETWORK NODES</h3>
             <ul className="border-t border-line">
               {LINKS.map((l, i) => (
                 <li key={l.id}>
@@ -234,14 +234,14 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="group flex items-baseline gap-4 border-b border-line py-4 transition-all duration-400 hover:bg-ink/[0.03] hover:pl-3 md:gap-8"
                   >
-                    <span className="font-mono text-[9px] tracking-[0.2em] text-faint">
+                    <span className="font-mono text-[11px] tracking-[0.2em] text-faint">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="font-display text-lg font-semibold uppercase tracking-[0.03em] text-ink transition-colors group-hover:text-signal md:text-xl">
                       {l.label}
                     </span>
                     <span className="hidden flex-1 border-b border-dashed border-line/70 md:block" aria-hidden="true" />
-                    <span className="font-mono text-[10.5px] tracking-[0.12em] text-dim">{l.handle}</span>
+                    <span className="font-mono text-[11px] tracking-[0.12em] text-dim">{l.handle}</span>
                     <span
                       className="font-display text-lg text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:text-signal"
                       aria-hidden="true"

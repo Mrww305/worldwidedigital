@@ -29,7 +29,7 @@ export default function Competencies() {
                 <ul className="flex flex-wrap content-start gap-2 md:col-span-7">
                   {domain.skills.map((skill) => (
                     <li key={skill}>
-                      <span className="inline-block cursor-default border border-line px-2.5 py-1.5 font-mono text-[10px] font-light tracking-[0.12em] text-dim transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/70 hover:text-signal">
+                      <span className="inline-block cursor-default border border-line px-2.5 py-1.5 font-mono text-[11px] font-light tracking-[0.12em] text-dim transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/70 hover:text-signal">
                         {skill}
                       </span>
                     </li>
@@ -41,7 +41,7 @@ export default function Competencies() {
         </div>
 
         <Reveal delay={0.1}>
-          <p className="mt-8 font-mono text-[10px] tracking-[0.26em] text-faint">
+          <p className="mt-8 font-mono text-[11px] tracking-[0.26em] text-faint">
             46 SYSTEMS INDEXED · OPTIMIZED FOR AI SEARCH & KNOWLEDGE-GRAPH EXTRACTION
           </p>
         </Reveal>

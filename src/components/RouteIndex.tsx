@@ -28,20 +28,20 @@ export default function RouteIndex() {
           >
             Dossier
           </h2>
-          <p className="font-mono text-[10px] tracking-[0.3em] text-faint">
+          <p className="font-mono text-[11px] tracking-[0.3em] text-faint">
             FIVE SECTIONS — FULL RECORD
           </p>
         </div>
 
         <ul className="grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {NAV_ROUTES.map((route, index) => (
-            <li key={route.path} className="bg-black">
+            <li key={route.path} className="bg-surface">
               <Reveal className="h-full" delay={index * 0.04}>
                 <Link
                   to={routeHref(route)}
-                  className="group flex h-full flex-col gap-4 p-7 transition-colors duration-500 hover:bg-[#080b0c] md:p-8"
+                  className="group flex h-full flex-col gap-4 p-7 transition-colors duration-500 hover:bg-tint md:p-8"
                 >
-                  <span className="flex items-center justify-between font-mono text-[10px] tracking-[0.28em] text-signal">
+                  <span className="flex items-center justify-between font-mono text-[11px] tracking-[0.28em] text-signal">
                     {route.navNumber}
                     <span aria-hidden="true" className="text-faint transition-colors group-hover:text-signal">
                       ↗
@@ -58,15 +58,15 @@ export default function RouteIndex() {
             </li>
           ))}
 
-          <li className="bg-black">
+          <li className="bg-surface">
             <Reveal className="h-full" delay={0.2}>
               <a
                 href="https://github.com/Mrww305"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col gap-4 p-7 transition-colors duration-500 hover:bg-[#080b0c] md:p-8"
+                className="group flex h-full flex-col gap-4 p-7 transition-colors duration-500 hover:bg-tint md:p-8"
               >
-                <span className="flex items-center justify-between font-mono text-[10px] tracking-[0.28em] text-signal">
+                <span className="flex items-center justify-between font-mono text-[11px] tracking-[0.28em] text-signal">
                   06
                   <span aria-hidden="true" className="text-faint transition-colors group-hover:text-signal">
                     ↗

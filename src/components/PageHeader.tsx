@@ -19,7 +19,7 @@ export default function PageHeader({
   return (
     <header className="relative z-10 px-5 pb-2 pt-32 md:px-10 md:pt-40">
       <div className="mx-auto max-w-7xl">
-        <p className="mb-4 font-mono text-[10px] tracking-[0.34em] text-signal">
+        <p className="mb-4 font-mono text-[11px] tracking-[0.34em] text-signal">
           [ {eyebrow} ]
         </p>
         <h1 className="max-w-4xl font-display text-[clamp(2.4rem,7vw,5rem)] font-bold uppercase leading-[0.92] tracking-[-0.035em] text-ink">

@@ -1,61 +1,220 @@
 @import "tailwindcss";
 
-@theme {
-  --color-void: #000000;
-  --color-ink: #e8e8e8;
-  --color-dim: #d0d0d0;
-  --color-faint: #7a7a7a;
-  --color-line: rgba(232, 232, 232, 0.16);
-  --color-signal: #8fd0e0;
-  --color-alert: #d8a05e;
+@theme inline {
+  --color-void: var(--c-void);
+  --color-ink: var(--c-ink);
+  --color-dim: var(--c-dim);
+  --color-faint: var(--c-faint);
+  --color-line: var(--c-line);
+  --color-signal: var(--c-signal);
+  --color-alert: var(--c-alert);
+  --color-surface: var(--c-surface);
+  --color-panel: var(--c-panel);
+  --color-tint: var(--c-tint);
+  --color-on-signal: var(--c-on-signal);
+  --color-console: var(--c-console);
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+  --font-mono: var(--f-mono);
+  --font-serif: var(--f-serif);
 }
+
+/* ------------------------------------------------------------------ */
+/*  Theme tokens                                                       */
+/*  Deep Space is the default; Editorial is selected by data-theme on  */
+/*  <html> (set before first paint by the inline bootstrap script).    */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Deep Space — refined dark */
+  --c-void: #000000;
+  --c-ink: #e8e8e8;
+  --c-dim: #d0d0d0;
+  --c-faint: #949494;
+  --c-line: rgba(232, 232, 232, 0.16);
+  --c-signal: #8fd0e0;
+  --c-alert: #d8a05e;
+  --c-surface: #000000;
+  --c-panel: rgba(0, 0, 0, 0.78);
+  --c-tint: #080b0c;
+  --c-on-signal: #000000;
+  --c-console: #050505;
+
+  --c-selection-bg: rgba(143, 208, 224, 0.28);
+  --c-selection-ink: #ffffff;
+  --c-scrollbar-track: #000000;
+  --c-scrollbar-thumb: #2c2c2c;
+  --c-stroke: rgba(232, 232, 232, 0.55);
+  --c-bracket: rgba(143, 208, 224, 0.55);
+  --c-led-glow: rgba(143, 208, 224, 0.9);
+  --c-led-glow-soft: rgba(143, 208, 224, 0.4);
+  --c-alert-glow: rgba(216, 160, 94, 0.95);
+  --c-vignette-edge: rgba(0, 0, 0, 0.68);
+  --c-vignette-band: rgba(0, 0, 0, 0.34);
+  --c-noise-opacity: 0.03;
+
+  --f-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --f-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  color-scheme: dark;
+}
+
+html[data-theme="editorial"] {
+  /* Editorial — warm paper & ink */
+  --c-void: #f5f2ec;
+  --c-ink: #16150f;
+  --c-dim: #3a3831;
+  --c-faint: #66625a;
+  --c-line: rgba(22, 21, 15, 0.16);
+  --c-signal: #0e5a66;
+  --c-alert: #9a4a1f;
+  --c-surface: #fbf9f4;
+  --c-panel: rgba(245, 242, 236, 0.88);
+  --c-tint: rgba(22, 21, 15, 0.04);
+  --c-on-signal: #fbf9f4;
+  --c-console: #050505;
+
+  --c-selection-bg: rgba(14, 90, 102, 0.18);
+  --c-selection-ink: #16150f;
+  --c-scrollbar-track: #f5f2ec;
+  --c-scrollbar-thumb: #c9c3b7;
+  --c-stroke: rgba(22, 21, 15, 0.45);
+  --c-bracket: rgba(14, 90, 102, 0.5);
+  --c-led-glow: transparent;
+  --c-led-glow-soft: transparent;
+  --c-alert-glow: transparent;
+  --c-vignette-edge: transparent;
+  --c-vignette-band: transparent;
+  --c-noise-opacity: 0;
+
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  color-scheme: light;
+}
+
+/* OS fallback when the bootstrap script has not set data-theme (JS off). */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --c-void: #f5f2ec;
+    --c-ink: #16150f;
+    --c-dim: #3a3831;
+    --c-faint: #66625a;
+    --c-line: rgba(22, 21, 15, 0.16);
+    --c-signal: #0e5a66;
+    --c-alert: #9a4a1f;
+    --c-surface: #fbf9f4;
+    --c-panel: rgba(245, 242, 236, 0.88);
+    --c-tint: rgba(22, 21, 15, 0.04);
+    --c-on-signal: #fbf9f4;
+    --c-console: #050505;
+
+    --c-selection-bg: rgba(14, 90, 102, 0.18);
+    --c-selection-ink: #16150f;
+    --c-scrollbar-track: #f5f2ec;
+    --c-scrollbar-thumb: #c9c3b7;
+    --c-stroke: rgba(22, 21, 15, 0.45);
+    --c-bracket: rgba(14, 90, 102, 0.5);
+    --c-led-glow: transparent;
+    --c-led-glow-soft: transparent;
+    --c-alert-glow: transparent;
+    --c-vignette-edge: transparent;
+    --c-vignette-band: transparent;
+    --c-noise-opacity: 0;
+
+    --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --f-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --f-serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+    color-scheme: light;
+  }
+}
+
+/* PoC lab windows stay dark in both themes: the console wrapper re-declares
+   the Deep Space token set for everything inside it. */
+[data-surface="console"] {
+  --c-void: #000000;
+  --c-ink: #e8e8e8;
+  --c-dim: #d0d0d0;
+  --c-faint: #949494;
+  --c-line: rgba(232, 232, 232, 0.16);
+  --c-signal: #8fd0e0;
+  --c-alert: #d8a05e;
+  --c-surface: #050505;
+  --c-panel: rgba(0, 0, 0, 0.78);
+  --c-tint: #080b0c;
+  --c-on-signal: #000000;
+  --c-console: #050505;
+
+  --c-selection-bg: rgba(143, 208, 224, 0.28);
+  --c-selection-ink: #ffffff;
+  --c-scrollbar-track: #050505;
+  --c-scrollbar-thumb: #2c2c2c;
+  --c-stroke: rgba(232, 232, 232, 0.55);
+  --c-bracket: rgba(143, 208, 224, 0.55);
+  --c-led-glow: rgba(143, 208, 224, 0.9);
+  --c-led-glow-soft: rgba(143, 208, 224, 0.4);
+  --c-alert-glow: rgba(216, 160, 94, 0.95);
+
+  --f-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --f-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base elements                                                      */
+/* ------------------------------------------------------------------ */
 
 html {
   scroll-behavior: smooth;
-  background-color: #000000;
+  background-color: var(--c-void);
 }
 
 body {
   margin: 0;
-  background-color: #000000;
-  color: #e8e8e8;
-  font-family: var(--font-body);
+  background-color: var(--c-void);
+  color: var(--c-ink);
+  font-family: var(--f-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(143, 208, 224, 0.28);
-  color: #ffffff;
+  background: var(--c-selection-bg);
+  color: var(--c-selection-ink);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2c2c2c #000000;
+  scrollbar-color: var(--c-scrollbar-thumb) var(--c-scrollbar-track);
 }
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: var(--c-scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2c2c2c;
+  background: var(--c-scrollbar-thumb);
   border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8fd0e0;
+  background: var(--c-signal);
 }
 
 :focus-visible {
-  outline: 1px solid #8fd0e0;
+  outline: 1px solid var(--c-signal);
   outline-offset: 3px;
 }
 
@@ -77,13 +236,13 @@ body {
   height: calc(var(--vh, 1vh) * 100);
 }
 
-/* Film-grain noise overlay */
+/* Film-grain noise overlay (Deep Space only; softened) */
 .noise-overlay {
   position: fixed;
   inset: 0;
   z-index: 70;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: var(--c-noise-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -93,8 +252,8 @@ body {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 120% 90% at 50% 38%, transparent 52%, rgba(0, 0, 0, 0.82) 100%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.6));
+    radial-gradient(ellipse 120% 90% at 50% 38%, transparent 52%, var(--c-vignette-edge) 100%),
+    linear-gradient(to bottom, var(--c-vignette-band), transparent 18%, transparent 82%, var(--c-vignette-band));
 }
 
 /* Marquee ticker — GPU-composited for mobile Safari/Chrome */
@@ -139,9 +298,14 @@ body {
   animation-play-state: paused;
 }
 
+/* Editorial uses a static wrapped keyword list instead of the ticker. */
+.ticker-static {
+  display: none;
+}
+
 /* Secondary marquee track — WCAG AAA compliant (10.5:1 contrast ratio) */
 .text-marquee-secondary {
-  color: #d0d0d0;
+  color: var(--c-dim);
 }
 .text-marquee-secondary .inherit-color {
   color: inherit;
@@ -167,11 +331,11 @@ body {
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 6px rgba(143, 208, 224, 0.9);
+    box-shadow: 0 0 6px var(--c-led-glow);
   }
   50% {
     opacity: 0.35;
-    box-shadow: 0 0 1px rgba(143, 208, 224, 0.4);
+    box-shadow: 0 0 1px var(--c-led-glow-soft);
   }
 }
 .led-live {
@@ -181,7 +345,7 @@ body {
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 8px rgba(216, 160, 94, 0.95);
+    box-shadow: 0 0 8px var(--c-alert-glow);
   }
   50% {
     opacity: 0.3;
@@ -236,7 +400,7 @@ body {
   bottom: -0.08em;
   height: 2px;
   width: 100%;
-  background: #8fd0e0;
+  background: var(--c-signal);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -245,6 +409,11 @@ body {
 .link-sweep:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* Outlined display text (Contact "Uplink") */
+.text-outline {
+  -webkit-text-stroke: 1.5px var(--c-stroke);
 }
 
 /* Crosshair corner brackets for PoC windows */
@@ -257,7 +426,7 @@ body {
   position: absolute;
   width: 14px;
   height: 14px;
-  border-color: rgba(143, 208, 224, 0.55);
+  border-color: var(--c-bracket);
   border-style: solid;
   transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -275,7 +444,112 @@ body {
 .brackets:hover::after {
   width: 22px;
   height: 22px;
-  border-color: #8fd0e0;
+  border-color: var(--c-signal);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Editorial overrides — palette, typography, texture only            */
+/* ------------------------------------------------------------------ */
+
+html[data-theme="editorial"] body {
+  font-size: 15px;
+}
+
+html[data-theme="editorial"] .font-display {
+  font-family: var(--f-display);
+  font-optical-sizing: auto;
+}
+
+html[data-theme="editorial"] .uppercase {
+  text-transform: none;
+}
+
+/* Warm paper texture: soft light falloff + static paper grain. */
+html[data-theme="editorial"] .app-shell {
+  background-color: var(--c-void);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 18% 0%, rgba(255, 255, 255, 0.65), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 100% 100%, rgba(22, 21, 15, 0.04), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+html[data-theme="editorial"] :is(.noise-overlay, .vignette-overlay) {
+  display: none;
+}
+
+html[data-theme="editorial"] :is(.led-live, .led-alert) {
+  animation: none;
+  box-shadow: none;
+}
+
+html[data-theme="editorial"] :is(.cursor-blink, .dash-flow, .cue-drop, .animate-pulse) {
+  animation: none;
+}
+
+html[data-theme="editorial"] :is(.marquee-track, .marquee-track-rev) {
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+
+html[data-theme="editorial"] .ticker-animated {
+  display: none;
+}
+
+html[data-theme="editorial"] .ticker-static {
+  display: block;
+}
+
+/* PoC lab windows keep their console styling in Editorial too. */
+html[data-theme="editorial"] [data-surface="console"] .uppercase {
+  text-transform: uppercase;
+}
+
+/* OS fallback behavior when JS is off and the OS is light. */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) body {
+    font-size: 15px;
+  }
+  html:not([data-theme]) .font-display {
+    font-family: var(--f-display);
+    font-optical-sizing: auto;
+  }
+  html:not([data-theme]) .uppercase {
+    text-transform: none;
+  }
+  html:not([data-theme]) .app-shell {
+    background-color: var(--c-void);
+    background-image:
+      radial-gradient(ellipse 80% 55% at 18% 0%, rgba(255, 255, 255, 0.65), transparent 62%),
+      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(22, 21, 15, 0.04), transparent 65%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.03'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat, repeat;
+  }
+  html:not([data-theme]) :is(.noise-overlay, .vignette-overlay) {
+    display: none;
+  }
+  html:not([data-theme]) :is(.led-live, .led-alert) {
+    animation: none;
+    box-shadow: none;
+  }
+  html:not([data-theme]) :is(.cursor-blink, .dash-flow, .cue-drop, .animate-pulse) {
+    animation: none;
+  }
+  html:not([data-theme]) :is(.marquee-track, .marquee-track-rev) {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+  html:not([data-theme]) .ticker-animated {
+    display: none;
+  }
+  html:not([data-theme]) .ticker-static {
+    display: block;
+  }
+  html:not([data-theme]) [data-surface="console"] .uppercase {
+    text-transform: uppercase;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -297,5 +571,110 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Print — force Editorial palette on white, drop chrome/overlays     */
+/* ------------------------------------------------------------------ */
+
+@media print {
+  :root,
+  html[data-theme],
+  html[data-theme="editorial"],
+  html[data-theme="deep-space"],
+  html:not([data-theme]) {
+    --c-void: #ffffff;
+    --c-ink: #16150f;
+    --c-dim: #3a3831;
+    --c-faint: #5a564e;
+    --c-line: rgba(22, 21, 15, 0.25);
+    --c-signal: #0e5a66;
+    --c-alert: #9a4a1f;
+    --c-surface: #ffffff;
+    --c-panel: #ffffff;
+    --c-tint: transparent;
+    --c-on-signal: #ffffff;
+    --c-console: #ffffff;
+
+    --c-selection-bg: transparent;
+    --c-selection-ink: #16150f;
+    --c-scrollbar-track: #ffffff;
+    --c-scrollbar-thumb: #c9c3b7;
+    --c-stroke: rgba(22, 21, 15, 0.45);
+    --c-bracket: rgba(14, 90, 102, 0.5);
+    --c-led-glow: transparent;
+    --c-led-glow-soft: transparent;
+    --c-alert-glow: transparent;
+    --c-vignette-edge: transparent;
+    --c-vignette-band: transparent;
+    --c-noise-opacity: 0;
+
+    --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #16150f !important;
+  }
+
+  .app-shell {
+    background: #ffffff !important;
+  }
+
+  /* Keep PoC windows light in print too. */
+  [data-surface="console"] {
+    --c-void: #ffffff;
+    --c-ink: #16150f;
+    --c-dim: #3a3831;
+    --c-faint: #5a564e;
+    --c-line: rgba(22, 21, 15, 0.25);
+    --c-signal: #0e5a66;
+    --c-alert: #9a4a1f;
+    --c-surface: #ffffff;
+    --c-panel: #ffffff;
+    --c-tint: transparent;
+    --c-on-signal: #ffffff;
+    --c-console: #ffffff;
+    --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+    color-scheme: light;
+  }
+
+  .site-nav,
+  .site-footer,
+  .keyword-ticker,
+  .theme-toggle,
+  .noise-overlay,
+  .vignette-overlay,
+  canvas {
+    display: none !important;
+  }
+
+  .uppercase {
+    text-transform: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .font-body {
+    font-size: 11pt;
+  }
+
+  article,
+  li,
+  form,
+  .brackets,
+  [data-surface="console"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }

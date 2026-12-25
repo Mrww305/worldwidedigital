@@ -8,7 +8,7 @@ import { IDENTITY } from "../data/cv";
    crawlers a shallow crawl depth and keeps the site graph fully connected. */
 export default function SiteFooter() {
   return (
-    <footer className="relative z-10 border-t border-line px-5 py-12 md:px-10 md:py-16">
+    <footer className="site-footer relative z-10 border-t border-line px-5 py-12 md:px-10 md:py-16">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -31,13 +31,13 @@ export default function SiteFooter() {
           </div>
 
           <nav className="md:col-span-4" aria-label="Footer">
-            <p className="mb-4 font-mono text-[9.5px] tracking-[0.3em] text-faint">SECTIONS</p>
+            <p className="mb-4 font-mono text-[11px] tracking-[0.3em] text-faint">SECTIONS</p>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
               {ROUTES.map((route) => (
                 <li key={route.path}>
                   <Link
                     to={routeHref(route)}
-                    className="font-mono text-[10.5px] tracking-[0.2em] text-dim transition-colors hover:text-signal"
+                    className="font-mono text-[11px] tracking-[0.2em] text-dim transition-colors hover:text-signal"
                   >
                     {route.navLabel}
                   </Link>
@@ -47,7 +47,7 @@ export default function SiteFooter() {
           </nav>
 
           <div className="md:col-span-3">
-            <p className="mb-4 font-mono text-[9.5px] tracking-[0.3em] text-faint">CHANNELS</p>
+            <p className="mb-4 font-mono text-[11px] tracking-[0.3em] text-faint">CHANNELS</p>
             <ul className="space-y-2.5">
               {[
                 { label: "LinkedIn", url: "https://www.linkedin.com/in/mr305afridi" },
@@ -59,7 +59,7 @@ export default function SiteFooter() {
                     href={channel.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[10.5px] tracking-[0.2em] text-dim transition-colors hover:text-signal"
+                    className="font-mono text-[11px] tracking-[0.2em] text-dim transition-colors hover:text-signal"
                   >
                     {channel.label}
                   </a>
@@ -69,7 +69,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 font-mono text-[9.5px] tracking-[0.22em] text-faint md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 font-mono text-[11px] tracking-[0.22em] text-faint md:flex-row md:items-center md:justify-between">
           <p>© 2026 SAJID AFRIDI (mrww305)</p>
           <p>LAHORE · KP · GLOBAL REMOTE</p>
         </div>

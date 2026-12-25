@@ -159,7 +159,7 @@ export default function ScadaPoc() {
               );
             })}
           </ul>
-          <div className="border border-line/60 bg-black/70 px-3 py-2 font-mono text-[9.5px] leading-[1.75] text-dim" aria-live="polite">
+          <div className="border border-line/60 bg-void/70 px-3 py-2 font-mono text-[9.5px] leading-[1.75] text-dim" aria-live="polite">
             {logs.map((l, i) => (
               <p key={i} className={l.startsWith("⚠") ? "text-alert" : l.includes("✓") ? "text-signal/85" : ""}>
                 {l}

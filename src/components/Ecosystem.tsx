@@ -13,7 +13,7 @@ export default function Ecosystem() {
           {LEADERSHIP.map((item, i) => (
             <Reveal key={item.id} delay={i * 0.05}>
               <article className="group grid gap-2 border-b border-line py-7 transition-all duration-500 hover:bg-ink/[0.025] hover:pl-3 md:grid-cols-12 md:items-baseline md:gap-8">
-                <span className="font-mono text-[10px] tracking-[0.24em] text-signal md:col-span-1">
+                <span className="font-mono text-[11px] tracking-[0.24em] text-signal md:col-span-1">
                   E-{String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="md:col-span-4">
@@ -53,7 +53,7 @@ export default function Ecosystem() {
                   <article className="group border-b border-line py-6 transition-all duration-500 hover:pl-3">
                     <div className="flex items-baseline justify-between gap-4">
                       <h3 className="font-display text-lg font-semibold text-ink">{e.degree}</h3>
-                      <span className="shrink-0 font-mono text-[9px] tracking-[0.22em] text-signal">
+                      <span className="shrink-0 font-mono text-[11px] tracking-[0.22em] text-signal">
                         {e.period}
                       </span>
                     </div>
@@ -74,7 +74,7 @@ export default function Ecosystem() {
                       <h3 className="font-display text-lg font-semibold text-ink">{c.name}</h3>
                       <p className="mt-1 font-serif text-[15px] italic text-dim">{c.issuer}</p>
                     </div>
-                    <span className="shrink-0 border border-line px-2 py-1 font-mono text-[8.5px] tracking-[0.18em] text-faint transition-colors group-hover:border-signal/60 group-hover:text-signal">
+                    <span className="shrink-0 border border-line px-2 py-1 font-mono text-[11px] tracking-[0.18em] text-faint transition-colors group-hover:border-signal/60 group-hover:text-signal">
                       {c.code}
                     </span>
                   </article>
@@ -94,7 +94,7 @@ export default function Ecosystem() {
                   href={`mailto:${IDENTITY.email}?subject=${encodeURIComponent(`Opportunity — ${o.track}`)}`}
                   className="group grid items-baseline gap-2 border-b border-line py-8 transition-all duration-500 hover:bg-ink/[0.03] hover:pl-4 md:grid-cols-12 md:gap-8"
                 >
-                  <span className="font-mono text-[10px] tracking-[0.24em] text-signal md:col-span-1">
+                  <span className="font-mono text-[11px] tracking-[0.24em] text-signal md:col-span-1">
                     CH-{String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="font-display text-xl font-semibold uppercase tracking-[0.02em] text-ink transition-colors group-hover:text-signal md:col-span-4 md:text-2xl">

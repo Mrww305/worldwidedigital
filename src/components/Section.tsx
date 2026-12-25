@@ -25,7 +25,7 @@ export function SectionHeading({
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="mb-3 flex items-center gap-4 font-mono text-[10px] tracking-[0.34em] text-signal"
+        className="mb-3 flex items-center gap-4 font-mono text-[11px] tracking-[0.34em] text-signal"
       >
         <span>[ {index} ]</span>
         <motion.span

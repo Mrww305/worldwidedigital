@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MARQUEE_KEYWORDS } from "../data/cv";
+import { useTheme } from "../theme/ThemeProvider";
 
 function Track({ reverse, className }: { reverse?: boolean; className?: string }) {
   const row = [...MARQUEE_KEYWORDS, ...MARQUEE_KEYWORDS];
@@ -9,8 +10,11 @@ function Track({ reverse, className }: { reverse?: boolean; className?: string }
   const animationRef = useRef<number>();
   const positionRef = useRef(0);
   const [useJS, setUseJS] = useState(false);
+  const { theme } = useTheme();
+  const paused = theme === "editorial";
 
   useEffect(() => {
+    if (paused) return;
     const track = trackRef.current;
     if (!track) return;
 
@@ -51,10 +55,10 @@ function Track({ reverse, className }: { reverse?: boolean; className?: string }
       clearTimeout(timeout);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, []);
+  }, [paused]);
 
   useEffect(() => {
-    if (!useJS) return;
+    if (!useJS || paused) return;
     const track = trackRef.current;
     if (!track) return;
 
@@ -87,7 +91,7 @@ function Track({ reverse, className }: { reverse?: boolean; className?: string }
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [useJS, reverse]);
+  }, [useJS, reverse, paused]);
 
   return (
     <div className="overflow-hidden border-y border-line py-2.5">
@@ -112,9 +116,28 @@ function Track({ reverse, className }: { reverse?: boolean; className?: string }
 
 export default function Marquee() {
   return (
-    <section aria-label="Core keywords ticker" className="relative z-10 my-0">
-      <Track />
-      <Track reverse className="text-marquee-secondary" />
+    <section aria-label="Core keywords ticker" className="keyword-ticker relative z-10 my-0">
+      <div className="ticker-animated">
+        <Track />
+        <Track reverse className="text-marquee-secondary" />
+      </div>
+
+      {/* Editorial: static wrapped list, no motion. Both variants stay in the
+          DOM so the pre-paint theme attribute decides via CSS (also with JS off). */}
+      <div className="ticker-static border-y border-line px-5 py-5 md:px-10">
+        <ul className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2.5 font-mono text-[11px] font-medium tracking-[0.18em] text-dim">
+          {MARQUEE_KEYWORDS.map((word, i) => (
+            <li key={word} className="flex items-center gap-5">
+              <span>{word}</span>
+              {i < MARQUEE_KEYWORDS.length - 1 ? (
+                <span className="text-signal/60" aria-hidden="true">
+                  ✦
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

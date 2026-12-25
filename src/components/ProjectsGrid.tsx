@@ -13,10 +13,10 @@ export default function ProjectsGrid() {
 
         <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
           {PROJECTS.map((project, index) => (
-            <li key={project.id} className="bg-black">
+            <li key={project.id} className="bg-surface">
               <Reveal className="h-full" delay={index * 0.04}>
-                <article className="flex h-full flex-col gap-4 p-7 transition-colors duration-500 hover:bg-[#080b0c] md:p-9">
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] tracking-[0.26em]">
+                <article className="flex h-full flex-col gap-4 p-7 transition-colors duration-500 hover:bg-tint md:p-9">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.26em]">
                     <span className="text-signal">{project.tag}</span>
                     <span className="border border-line px-2 py-1 text-faint">{project.status}</span>
                   </div>
@@ -36,7 +36,7 @@ export default function ProjectsGrid() {
                     {project.description}
                   </p>
 
-                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 font-mono text-[10px] tracking-[0.22em]">
+                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 font-mono text-[11px] tracking-[0.22em]">
                     <a
                       href={project.url}
                       target="_blank"

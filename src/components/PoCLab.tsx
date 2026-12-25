@@ -13,7 +13,7 @@ function PocFallback({ title }: { title: string }) {
   return (
     <MiniPocWindow title={title} status="IDLE" className="h-full">
       <div className="flex h-full items-center justify-center">
-        <p className="animate-pulse font-mono text-[10px] tracking-[0.3em] text-faint">
+        <p className="animate-pulse font-mono text-[11px] tracking-[0.3em] text-faint">
           LOADING MODULE…
         </p>
       </div>
@@ -61,7 +61,7 @@ export default function PoCLab() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 font-mono text-[10px] tracking-[0.24em] text-faint">
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 font-mono text-[11px] tracking-[0.24em] text-faint">
             <span><span className="text-signal">POC-01</span> // ZTNA CONSOLE INTERROGATION</span>
             <span><span className="text-signal">POC-02</span> // MLOPS DRIFT → ROLLBACK DOCTRINE</span>
             <span><span className="text-signal">POC-03</span> // PHYSICAL AI · OT/IT TELEMETRY</span>

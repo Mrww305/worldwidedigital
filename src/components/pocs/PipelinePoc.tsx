@@ -178,7 +178,7 @@ export default function PipelinePoc() {
           {STAGES.map((stage, i) => (
             <div key={stage} className="flex flex-1 items-center gap-1.5 md:gap-2">
               <div
-                className={`flex-1 border bg-black/60 px-1.5 py-2 text-center transition-colors duration-300 md:px-2 ${statusColor(
+                className={`flex-1 border bg-void/60 px-1.5 py-2 text-center transition-colors duration-300 md:px-2 ${statusColor(
                   statuses[stage]
                 )}`}
               >
@@ -194,11 +194,17 @@ export default function PipelinePoc() {
                     y1="5"
                     x2="14"
                     y2="5"
-                    stroke={statuses[STAGES[i + 1]] !== "idle" ? "#8fd0e0" : "#3a3a3a"}
                     strokeWidth="1"
-                    className={statuses[STAGES[i + 1]] === "active" ? "dash-flow" : ""}
+                    className={`${statuses[STAGES[i + 1]] !== "idle" ? "stroke-signal" : "stroke-line"} ${
+                      statuses[STAGES[i + 1]] === "active" ? "dash-flow" : ""
+                    }`}
                   />
-                  <path d="M14 1 L18 5 L14 9" fill="none" stroke={statuses[STAGES[i + 1]] !== "idle" ? "#8fd0e0" : "#3a3a3a"} strokeWidth="1" />
+                  <path
+                    d="M14 1 L18 5 L14 9"
+                    fill="none"
+                    strokeWidth="1"
+                    className={statuses[STAGES[i + 1]] !== "idle" ? "stroke-signal" : "stroke-line"}
+                  />
                 </svg>
               )}
             </div>
@@ -213,7 +219,7 @@ export default function PipelinePoc() {
             { k: "ACC", v: `${acc.toFixed(1)}%` },
             { k: "GPU", v: `${gpu}%` },
           ].map((m) => (
-            <div key={m.k} className="bg-black px-2.5 py-2">
+            <div key={m.k} className="bg-void px-2.5 py-2">
               <p className="font-mono text-[8px] tracking-[0.24em] text-faint">{m.k}</p>
               <p className="font-display text-sm font-semibold text-ink md:text-base">{m.v}</p>
             </div>
@@ -223,9 +229,9 @@ export default function PipelinePoc() {
         <div className="flex items-center gap-3">
           <span className="font-mono text-[8px] tracking-[0.24em] text-faint">LOSS CURVE</span>
           <svg viewBox="0 0 200 48" preserveAspectRatio="none" className="h-10 flex-1" aria-hidden="true">
-            <line x1="0" y1="46" x2="200" y2="46" stroke="#1e1e1e" strokeWidth="1" />
+            <line x1="0" y1="46" x2="200" y2="46" strokeWidth="1" className="stroke-line" />
             {spark.length > 1 && (
-              <polyline points={sparkPoints} fill="none" stroke="#8fd0e0" strokeWidth="1.4" />
+              <polyline points={sparkPoints} fill="none" strokeWidth="1.4" className="stroke-signal" />
             )}
           </svg>
           <span
@@ -267,7 +273,7 @@ export default function PipelinePoc() {
         {/* log feed */}
         <div
           ref={logRef}
-          className="min-h-0 flex-1 overflow-y-auto border border-line/60 bg-black/70 px-3 py-2 font-mono text-[10px] leading-[1.8] text-dim"
+          className="min-h-0 flex-1 overflow-y-auto border border-line/60 bg-void/70 px-3 py-2 font-mono text-[10px] leading-[1.8] text-dim"
           aria-live="polite"
           aria-label="Pipeline event log"
         >

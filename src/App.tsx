@@ -7,6 +7,7 @@ import Nav from "./components/Nav";
 import SiteFooter from "./components/SiteFooter";
 import Seo from "./seo/Seo";
 import { RouterProvider, useRouter } from "./router";
+import { ThemeProvider, useTheme } from "./theme/ThemeProvider";
 
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
@@ -76,23 +77,27 @@ function RouteView() {
   }
 }
 
-export default function App({
-  initialPath = "/",
-  prerender = false,
+function AppContent({
+  initialPath,
+  prerender,
 }: {
-  initialPath?: string;
-  prerender?: boolean;
+  initialPath: string;
+  prerender: boolean;
 }) {
+  const { theme } = useTheme();
   // Load the decorative three.js background (~824 kB) only after the visitor
   // interacts (scroll / pointer / key / touch), or shortly after the page has
   // loaded for idle viewers. Phones get the same scene on a lighter quality
   // preset — never skipped by feature detection alone. Skip only for
-  // reduced-motion, metered/2G connections and devices without WebGL 2; never
-  // during prerender (the crawler must not pay for it).
+  // reduced-motion, metered/2G connections, devices without WebGL 2 and the
+  // Editorial theme; never during prerender (the crawler must not pay for it).
   const [background, setBackground] = useState<BackgroundMode>("off");
 
   useEffect(() => {
-    if (prerender || background !== "off") return;
+    if (prerender || theme !== "deep-space" || background !== "off") return;
+    // Guard against the first commit before the layout effect has synced the
+    // theme from the pre-paint bootstrap attribute.
+    if (document.documentElement.dataset.theme === "editorial") return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const connection = (
@@ -125,41 +130,55 @@ export default function App({
       events.forEach((e) => window.removeEventListener(e, enable));
       window.clearTimeout(idleTimer);
     };
-  }, [background, prerender]);
+  }, [background, prerender, theme]);
 
   return (
+    <RouterProvider initialPath={initialPath}>
+      <Seo />
+      <DynamicVHProvider>
+        <div className="app-shell relative min-h-screen bg-void font-body text-ink">
+          {/* z-0 : interactive WebGL deep-space field (deferred to idle) */}
+          {!prerender && theme === "deep-space" && background !== "off" && (
+            <BackgroundBoundary>
+              <Suspense fallback={null}>
+                <WebGLBackground compact={background === "compact"} />
+              </Suspense>
+            </BackgroundBoundary>
+          )}
+
+          {/* z-1 : cinematic vignette above canvas, below content */}
+          {theme === "deep-space" && <div className="vignette-overlay" aria-hidden="true" />}
+
+          {/* z-50 : navigation + scroll progress */}
+          <Nav />
+
+          {/* z-10 : typography / content layer */}
+          <main className="relative z-10">
+            <RouteView />
+          </main>
+
+          <SiteFooter />
+
+          {/* z-70 : film grain */}
+          {theme === "deep-space" && <div className="noise-overlay" aria-hidden="true" />}
+        </div>
+      </DynamicVHProvider>
+    </RouterProvider>
+  );
+}
+
+export default function App({
+  initialPath = "/",
+  prerender = false,
+}: {
+  initialPath?: string;
+  prerender?: boolean;
+}) {
+  return (
     <MotionConfig reducedMotion={prerender ? "always" : "user"}>
-      <RouterProvider initialPath={initialPath}>
-        <Seo />
-        <DynamicVHProvider>
-          <div className="relative min-h-screen bg-void font-body text-ink">
-            {/* z-0 : interactive WebGL deep-space field (deferred to idle) */}
-            {!prerender && background !== "off" && (
-              <BackgroundBoundary>
-                <Suspense fallback={null}>
-                  <WebGLBackground compact={background === "compact"} />
-                </Suspense>
-              </BackgroundBoundary>
-            )}
-
-            {/* z-1 : cinematic vignette above canvas, below content */}
-            <div className="vignette-overlay" aria-hidden="true" />
-
-            {/* z-50 : navigation + scroll progress */}
-            <Nav />
-
-            {/* z-10 : typography / content layer */}
-            <main className="relative z-10">
-              <RouteView />
-            </main>
-
-            <SiteFooter />
-
-            {/* z-70 : film grain */}
-            <div className="noise-overlay" aria-hidden="true" />
-          </div>
-        </DynamicVHProvider>
-      </RouterProvider>
+      <ThemeProvider>
+        <AppContent initialPath={initialPath} prerender={prerender} />
+      </ThemeProvider>
     </MotionConfig>
   );
 }
