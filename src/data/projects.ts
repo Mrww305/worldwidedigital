@@ -14,6 +14,15 @@ export type ProjectEntry = {
 
 export const PROJECTS: ProjectEntry[] = [
   {
+    id: "insightedge",
+    name: "InsightEdge — AERIS 3D Experience",
+    url: "https://insightedge.blog/",
+    tag: "3D PRODUCT STUDIO · REACT · WEBGL",
+    status: "LIVE",
+    description:
+      "An interactive climate-product showcase with customizable 3D finishes, exploded engineering views, airflow simulation, a room-sizing calculator and app-like mobile navigation.",
+  },
+  {
     id: "deep-space-cv",
     name: "Deep Space CV",
     url: "https://sajidafridi.com",
@@ -111,16 +120,6 @@ export const PROJECTS: ProjectEntry[] = [
     status: "LIVE",
     description:
       "A focused hub for sovereign intelligence and physical automation work: AI governance, SCADA and industrial AI engagements.",
-  },
-  {
-    id: "worldwidedigital",
-    name: "Worldwide Digital",
-    url: "https://worldwidedigital.sajidafridi.com",
-    repo: "https://github.com/Mrww305/worldwidedigital",
-    tag: "MIRROR · PORTFOLIO",
-    status: "LIVE",
-    description:
-      "The same Deep Space CV served from a dedicated subdomain, kept as a canonical-linked mirror for resilience and discovery.",
   },
   {
     id: "mlops-enterprise-pipeline",
